@@ -1,0 +1,8 @@
+<h1><%= @user == current_user ? "マイページ" : "ユーザー詳細" %></h1>
+<p><strong>名前：</strong><%= @user.name %></p>
+<% if @user == current_user %>
+  <p><strong>メールアドレス：</strong><%= @user.email %></p>
+<% end %>
+<h2>投稿一覧</h2>
+<%= render "posts/table", posts: @posts %>
+<p><%= link_to "ユーザー一覧へ戻る", mypages_path %></p>

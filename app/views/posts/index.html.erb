@@ -1,0 +1,10 @@
+<h1>投稿一覧</h1>
+<h2>投稿検索</h2>
+<%= search_form_for @q, html: { class: "search-form" } do |f| %>
+  <div><%= f.label :title_cont, "タイトル" %><%= f.search_field :title_cont %></div>
+  <div><%= f.label :content_cont, "投稿内容" %><%= f.search_field :content_cont %></div>
+  <%= f.submit "検索" %>
+<% end %>
+
+<h2 class="results">一覧</h2>
+<%= render "posts/table", posts: @posts %>

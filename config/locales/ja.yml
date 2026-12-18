@@ -1,0 +1,32 @@
+ja:
+  devise:
+    failure:
+      invalid: ユーザー名・メールアドレスまたはパスワードが正しくありません
+      not_found_in_database: ユーザー名・メールアドレスまたはパスワードが正しくありません
+      already_authenticated: すでにログインしています
+      unauthenticated: ログインしてください
+    registrations:
+      signed_up: ""
+    sessions:
+      signed_in: ""
+      signed_out: ""
+      already_signed_out: ""
+  activerecord:
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワードの確認
+      post:
+        title: タイトル
+        content: 投稿内容
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: を入力してください
+      taken: はすでに使用されています
+      invalid: が正しくありません
+      confirmation: が%{attribute}と一致しません
+      too_short: は%{count}文字以上で入力してください
+      too_long: は%{count}文字以内で入力してください

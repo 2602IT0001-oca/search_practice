@@ -1,0 +1,14 @@
+<h2>サインアップ</h2>
+<%= render "shared/errors", record: resource %>
+<%= form_with model: resource, url: user_registration_path do |f| %>
+  <%= f.label :name, "ユーザー名" %>
+  <%= f.text_field :name, autocomplete: "username", required: true %>
+  <%= f.label :email, "メールアドレス" %>
+  <%= f.email_field :email, autocomplete: "email", required: true %>
+  <%= f.label :password, "パスワード (6 文字以上)" %>
+  <%= f.password_field :password, autocomplete: "new-password", minlength: 6, required: true %>
+  <%= f.label :password_confirmation, "パスワードの確認" %>
+  <%= f.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+  <%= f.submit "サインアップ" %>
+<% end %>
+<%= link_to "ログイン", new_user_session_path %><br>

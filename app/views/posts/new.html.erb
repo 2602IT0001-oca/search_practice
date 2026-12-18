@@ -1,0 +1,10 @@
+<h1>新規投稿</h1>
+<%= render "shared/errors", record: @post %>
+<%= form_with model: @post do |f| %>
+  <%= f.label :title, "タイトル" %>
+  <%= f.text_field :title, required: true %>
+  <%= f.label :content, "投稿内容" %>
+  <%= f.text_area :content, rows: 5, cols: 36, required: true %>
+  <%= f.submit "投稿" %>
+<% end %>
+<p><%= link_to "投稿一覧へ戻る", posts_path %></p>

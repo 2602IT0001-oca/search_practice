@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>Search Practice</title>
+    <link rel="icon" href="/icon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <% if user_signed_in? %>
+          <%= link_to "新規投稿", new_post_path %>
+          <%= link_to "ユーザー一覧", mypages_path %>
+          <%= link_to "投稿一覧", posts_path %>
+          <%= button_to "ログアウト", destroy_user_session_path, method: :delete %>
+        <% else %>
+          <%= link_to "サインアップ", new_user_registration_path %>
+          <%= link_to "ログイン", new_user_session_path %>
+        <% end %>
+      </nav>
+    </header>
+    <main>
+      <% if notice.present? %>
+        <p class="notice" role="status"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p role="alert"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

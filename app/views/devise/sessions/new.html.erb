@@ -1,0 +1,9 @@
+<h2>ログイン</h2>
+<%= form_with model: resource, url: user_session_path do |f| %>
+  <%= f.label :login, "ユーザー名またはメールアドレス" %>
+  <%= f.text_field :login, autocomplete: "username", required: true %>
+  <%= f.label :password, "パスワード" %>
+  <%= f.password_field :password, autocomplete: "current-password", required: true %>
+  <%= f.submit "ログイン" %>
+<% end %>
+<%= link_to "サインアップ", new_user_registration_path %><br>
